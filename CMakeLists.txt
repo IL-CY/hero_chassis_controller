@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
+# CLion 自带 CMake 4.x 需要（否则 gtest 子工程配置失败）
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 project(hero_chassis_controller)
 
 ## Use C++14
@@ -16,6 +18,11 @@ find_package(catkin REQUIRED
     sensor_msgs
     std_srvs
     roslint
+
+        controller_interface
+        hardware_interface
+        control_toolbox
+        pluginlib
     )
 
 ## Find system libraries
@@ -42,6 +49,10 @@ catkin_package(
     roscpp
     sensor_msgs
     std_srvs
+        controller_interface
+        hardware_interface
+        control_toolbox
+        pluginlib
     DEPENDS
     ## find_package(Eigen3) provides a non standard EIGEN3_INCLUDE_DIR instead of Eigen3_INCLUDE_DIRS.
     ## Therefore, the DEPEND does not work as expected and we need to add the directory to the INCLUDE_DIRS
@@ -75,8 +86,14 @@ target_compile_features(${PROJECT_NAME}_core INTERFACE cxx_std_11)
 ## Declare cpp executables
 add_executable(${PROJECT_NAME}
     src/${PROJECT_NAME}_node.cpp
-    src/HeroChassisController.cpp
     )
+add_executable(HeroChassisController
+        src/HeroChassisController.cpp
+)
+add_executable(HeroChassisController_node
+        src/HeroChassisController_node.cpp
+)
+
 target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_11)
 
 ## Add dependencies to exported targets, like ROS msgs or srvs
@@ -92,6 +109,12 @@ add_dependencies(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}_core
     ${catkin_LIBRARIES}
     )
+target_link_libraries(HeroChassisController
+        ${catkin_LIBRARIES}
+)
+target_link_libraries(HeroChassisController_node
+        ${catkin_LIBRARIES}
+)
 
 target_link_libraries(${PROJECT_NAME}
     ${PROJECT_NAME}_core

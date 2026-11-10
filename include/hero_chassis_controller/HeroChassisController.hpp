@@ -7,25 +7,26 @@
 #include <sensor_msgs/Temperature.h>
 #include <std_srvs/Trigger.h>
 
-namespace hero_chassis_controller {
-
+namespace hero_chassis_controller
+{
 /*!
  * Main class for the node to handle the ROS interfacing.
  */
-class HeroChassisController {
- public:
+class HeroChassisController
+{
+public:
   /*!
    * Constructor.
    * @param nodeHandle the ROS node handle.
    */
-  HeroChassisController(ros::NodeHandle &nodeHandle);
+  HeroChassisController(ros::NodeHandle & nodeHandle);
 
   /*!
    * Destructor.
    */
   virtual ~HeroChassisController();
 
- private:
+private:
   /*!
    * Reads and verifies the ROS parameters.
    * @return true if successful.
@@ -36,7 +37,7 @@ class HeroChassisController {
    * ROS topic callback method.
    * @param message the received message.
    */
-  void topicCallback(const sensor_msgs::Temperature &message);
+  void topicCallback(const sensor_msgs::Temperature & message);
 
   /*!
    * ROS service server callback.
@@ -44,11 +45,11 @@ class HeroChassisController {
    * @param response the provided response.
    * @return true if successful, false otherwise.
    */
-  bool serviceCallback(std_srvs::Trigger::Request &request,
-                       std_srvs::Trigger::Response &response);
+  bool serviceCallback(
+    std_srvs::Trigger::Request & request, std_srvs::Trigger::Response & response);
 
   //! ROS node handle.
-  ros::NodeHandle &nodeHandle_;
+  ros::NodeHandle & nodeHandle_;
 
   //! ROS topic subscriber.
   ros::Subscriber subscriber_;
@@ -63,4 +64,4 @@ class HeroChassisController {
   Algorithm algorithm_;
 };
 
-} /* namespace */
+}  // namespace hero_chassis_controller
