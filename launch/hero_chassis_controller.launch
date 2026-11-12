@@ -1,8 +1,15 @@
 <launch>
+  <!-- 启动仿真（英雄机器人 + rm_gazebo 硬件接口 + controller_manager） -->
+  <include file="$(find rm_description_for_task)/launch/hero.launch">
+    <arg name="load_chassis" value="true"/>
+    <arg name="roller_type" value="simple"/>
+    <arg name="paused" value="false"/>
+  </include>
 
-  <!-- Launch ROS Package Template Node -->
-  <node pkg="hero_chassis_controller" type="hero_chassis_controller" name="hero_chassis_controller" output="screen">
-    <rosparam command="load" file="$(dirname)/../config/default.yaml"/>
-  </node>
+  <!-- 加载控制器参数（PID 增益 + 关节状态控制器） -->
+  <rosparam file="$(find hero_chassis_controller)/config/controllers.yaml" command="load"/>
 
+  <!-- 生成并启动控制器 -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen" args="controller/hero_chassis_controller controller/joint_state_controller"/>
 </launch>
