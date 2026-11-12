@@ -168,3 +168,8 @@ Temporary Items
 .apdisk
 
 # End of https://www.gitignore.io/api/c++,linux,macos,clion
+
+# 本地文件
+.idea/
+*.bak
+__pycache__/
