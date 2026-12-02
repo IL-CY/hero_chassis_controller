@@ -15,7 +15,6 @@
   <depend>control_toolbox</depend>
   <depend>pluginlib</depend>
   <depend>geometry_msgs</depend>
-  <depend>std_msgs</depend>
   <depend>tf2_ros</depend>
   <depend>tf2</depend>
   <depend>nav_msgs</depend>
@@ -29,6 +28,7 @@
   <exec_depend>rqt_plot</exec_depend>
   <exec_depend>rqt_reconfigure</exec_depend>
   <exec_depend>rviz</exec_depend>
+  <exec_depend>rm_hw</exec_depend>
 
 
 

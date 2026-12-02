@@ -1,0 +1,28 @@
+rm_hw:
+  bus:
+    - can1
+  loop_frequency: 500
+  cycle_time_error_threshold: 0.001
+  thread_priority: 50
+
+  actuators:
+    left_front_wheel_motor:
+      bus: can1
+      id: 0x201
+      type: rm_3508
+      lp_cutoff_frequency: 20
+    right_front_wheel_motor:
+      bus: can1
+      id: 0x202
+      type: rm_3508
+      lp_cutoff_frequency: 20
+    left_back_wheel_motor:
+      bus: can1
+      id: 0x203
+      type: rm_3508
+      lp_cutoff_frequency: 20
+    right_back_wheel_motor:
+      bus: can1
+      id: 0x204
+      type: rm_3508
+      lp_cutoff_frequency: 20
