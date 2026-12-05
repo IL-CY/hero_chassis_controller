@@ -91,6 +91,8 @@ void HeroChassisController::starting(const ros::Time& time) {
   pid_bl_.reset();
   pid_br_.reset();
   cmd_vel_ = geometry_msgs::Twist();
+  // 重启后从"当前时刻"开始计时，避免第一周期就被判为超时
+  last_cmd_time_ = time;
 
   // 里程计从原点开始
   x_ = 0.0;
