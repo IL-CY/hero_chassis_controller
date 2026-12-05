@@ -11,16 +11,16 @@ controller:
     wheel_separation_x: 0.4
     wheel_separation_y: 0.4
 
-    max_wheel_velocity: 1.0   #台架限速(rad/s)
+    max_wheel_velocity: 1.0   #电机限速(rad/s)
     max_effort: 0.3           #输出力矩上限(≈1A)
     cmd_vel_timeout: 0.5      #超时停止
 
 
     # 四个轮子的 PID
-    pid_fl: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}   # 原(仿真/模型)参数: p=10.0, i=0.1, d=0.0, i_clamp=2.0 —— 与实车电机/模型不同
-    pid_fr: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}   # 原(仿真/模型)参数: p=10.0, i=0.1, d=0.0, i_clamp=2.0 —— 与实车电机/模型不同
-    pid_bl: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}   # 原(仿真/模型)参数: p=10.0, i=0.1, d=0.0, i_clamp=2.0 —— 与实车电机/模型不同
-    pid_br: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}   # 原(仿真/模型)参数: p=10.0, i=0.1, d=0.0, i_clamp=2.0 —— 与实车电机/模型不同
+    pid_fl: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}
+    pid_fr: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}
+    pid_bl: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}
+    pid_br: {p: 1.0, i: 0.02, d: 0.0, i_clamp: 0.1, i_clamp_max: 0.1, i_clamp_min: -0.1, publish_state: true}
   joint_state_controller:
     type: joint_state_controller/JointStateController
     publish_rate: 50

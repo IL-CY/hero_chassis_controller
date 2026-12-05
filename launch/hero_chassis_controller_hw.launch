@@ -12,7 +12,7 @@
     <rosparam file="$(find hero_chassis_controller)/config/hw/hero_hw.yaml"
               command="load"/>
 
-    <!-- 4. 启动 rm_hw：创建 RmRobotHW + RmRobotHWLoop，打开 can0 -->
+    <!-- 4. 启动 rm_hw：创建 RmRobotHW + RmRobotHWLoop，打开 can1 -->
     <node name="rm_hw"
           pkg="rm_hw"
           type="rm_hw"
@@ -20,11 +20,11 @@
           clear_params="true"
           output="screen"/>
 
-    <!-- 5. 控制器参数（与仿真同一份）-->
+    <!-- 5. 控制器参数_hw -->
     <rosparam file="$(find hero_chassis_controller)/config/controllers.yaml"
               command="load"/>
 
-    <!-- 6. 加载并启动控制器（与仿真同一行） -->
+    <!-- 6. 加载并启动控制器 -->
     <node name="controller_spawner"
           pkg="controller_manager"
           type="spawner"
